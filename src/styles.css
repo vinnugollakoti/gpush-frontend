@@ -353,6 +353,48 @@ body {
   animation: cursor-blink 0.86s steps(2, start) infinite;
 }
 
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  z-index: 20;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  transform: translateX(-50%);
+  font-family: Orbitron, Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.82);
+  text-align: center;
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.scroll-cue:hover {
+  color: #b6ff2e;
+  text-shadow: 0 0 16px rgba(182, 255, 46, 0.58);
+}
+
+.scroll-cue-line {
+  position: relative;
+  width: 1px;
+  height: 2.6rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.scroll-cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, #00f5ff, #ff2bd6, transparent);
+  transform: translateY(-100%);
+  animation: scroll-cue-drop 1.55s ease-in-out infinite;
+}
+
 @keyframes hero-orbit {
   from {
     transform: rotate(0deg) translate3d(0, 0, 0);
@@ -412,9 +454,26 @@ body {
   }
 }
 
+@keyframes scroll-cue-drop {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  70%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
 @media (max-width: 640px) {
   .hero-title {
     font-size: clamp(3.8rem, 18vw, 6rem);
+  }
+
+  .scroll-cue {
+    bottom: 0.75rem;
+    font-size: 0.62rem;
+    max-width: 15rem;
   }
 
   .profile-card {
