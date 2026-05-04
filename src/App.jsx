@@ -354,6 +354,17 @@ function HomePage() {
           <TerminalAnimation />
         </motion.div>
       </motion.div>
+      <motion.a
+        href="#features"
+        className="scroll-cue"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.35, duration: 0.7, ease: 'easeOut' }}
+        aria-label="Scroll for more details"
+      >
+        <span>Scroll for more details</span>
+        <span className="scroll-cue-line" />
+      </motion.a>
     </section>
   );
 }
